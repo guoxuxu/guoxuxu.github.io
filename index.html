@@ -7,6 +7,170 @@
     <title>Xu Guo - Homepage </title>
     <link rel="canonical" href="https://guoxuxu.github.io/">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        /* Homepage typography: kept here so shared styles and index2 stay untouched. */
+        .home-page {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            color: #535e68;
+        }
+        .home-page .profile-desc,
+        .home-page .bio-text,
+        .home-page .research-identity,
+        .home-page .profile-buttons,
+        .home-page .research-grid p,
+        .home-page .paper .paper-authors,
+        .home-page .teaching-header,
+        .home-page .teaching-program,
+        .home-page .teaching-course,
+        .home-page .service-list,
+        .home-page .openings p,
+        .home-page .openings > a {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #535e68;
+        }
+        .home-page .profile-name { color: #252b32; }
+        .home-page .bio-title,
+        .home-page .section-title,
+        .home-page .service-title,
+        .home-page .research-section h2,
+        .home-page .academic-section h2,
+        .home-page .openings h2 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -.025em;
+            color: #252b32;
+        }
+        .home-page .research-grid h3,
+        .home-page .paper h3 {
+            font-size: 16px;
+            font-weight: 650;
+            line-height: 1.45;
+            color: #252b32;
+        }
+        .home-page .link-black,
+        .home-page .teaching-position,
+        .home-page .teaching-course b,
+        .home-page .service-list dt,
+        .home-page .paper-authors strong { color: #252b32; }
+        .home-page .teaching-program { font-style: normal; }
+        .home-page .openings > a { color: #285672; }
+
+        /* Fixed section navigation, styled to match the existing homepage. */
+        html { scroll-behavior:smooth; scroll-padding-top:var(--home-nav-offset, 92px); }
+        .home-page { padding-top:68px; }
+        .home-header { position:fixed; inset:0 0 auto; z-index:100; background:rgba(255,255,255,.97); border-bottom:1px solid #e2e7eb; box-shadow:0 2px 5px rgba(0,0,0,.04); }
+        .home-nav { max-width:1040px; min-height:68px; margin:auto; padding:0 20px; display:flex; align-items:center; gap:40px; }
+        .home-nav a { text-decoration:none; }
+        .home-brand { color:#252b32; font-size:20px; font-weight:700; white-space:nowrap; }
+        .home-nav-links { display:flex; gap:28px; align-items:center; }
+        .home-nav-links a { padding:23px 0 20px; border-bottom:3px solid transparent; color:#626c76; font-size:14px; font-weight:600; white-space:nowrap; transition:color .15s, border-color .15s; }
+        .home-nav-links a:hover, .home-nav-links a[aria-current="location"] { color:#285672; border-bottom-color:#285672; }
+        @media(max-width:650px) {
+            .home-page { padding-top:104px; }
+            .home-nav { flex-wrap:wrap; gap:0; padding:12px 15px 0; }
+            .home-brand { font-size:18px; }
+            .home-nav-links { width:100%; gap:0 16px; flex-wrap:wrap; }
+            .home-nav-links a { font-size:12px; padding:13px 0 12px; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            .home-nav-links a { transition:none; }
+        }
+        @media print { .home-header { display:none; } .home-page { padding-top:0; } }
+
+        /* Two-column introduction and quieter publication rows. */
+        .home-page .profile-block { grid-template-columns:240px minmax(0,1fr); gap:40px; padding:36px; align-items:start; }
+        .profile-sidebar { text-align:center; }
+        .home-page .profile-img-wrapper { width:194px; height:194px; margin:0 auto 20px; border-radius:50%; }
+        .home-page .profile-img { width:100%; height:100%; padding:0; object-fit:cover; }
+        .home-page .profile-name { margin:0 0 8px; font-size:30px; line-height:1.25; }
+        .profile-affiliation { margin:0; color:#737c85; font-size:14px; line-height:1.75; }
+        .chinese-name { font-family:"Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif; font-size:22px; letter-spacing:.08em; }
+        .profile-socials { display:flex; justify-content:center; gap:12px; margin-top:17px; }
+        .profile-socials a { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:5px; color:#285672; }
+        .profile-socials a:hover { background:#edf2f5; }
+        .profile-socials svg { width:22px; height:22px; fill:currentColor; }
+        .profile-socials a:last-child svg { fill:none; stroke:currentColor; stroke-width:1.7; }
+        .home-page .profile-introduction .bio-title { margin:0 0 16px; }
+        .profile-introduction p { margin:0 0 14px; }
+        .profile-introduction p:last-child { margin-bottom:0; }
+        .profile-introduction strong, .research-interests strong { color:#343e48; font-weight:600; }
+        .interview-note { padding-top:14px; border-top:1px solid #e2e7eb; }
+        .home-page .research-section h2 { margin-bottom:16px; }
+        .research-statement { margin:0 0 22px; font-size:14px; line-height:1.8; color:#535e68; }
+        .research-interests { list-style:none; padding:0; margin:0; font-size:14px; line-height:1.8; color:#535e68; }
+        .research-interests li { position:relative; padding-left:20px; margin:0 0 19px; }
+        .research-interests li:last-child { margin-bottom:0; }
+        .research-interests li::before { content:""; position:absolute; left:1px; top:.58em; border-left:5px solid #285672; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+        .research-interests a { color:#285672; text-decoration:underline; text-decoration-color:#c7d6df; text-underline-offset:3px; }
+        .research-interests a:hover { text-decoration-color:currentColor; }
+        .research-interests li::marker { color:#285672; }
+        .home-page .papers { padding:0 20px; border-radius:8px; }
+        .home-page .paper { grid-template-columns:290px minmax(0,1fr); gap:22px; padding:20px 0; align-items:center; }
+        .home-page .paper-visual img { width:100%; height:185px; }
+        .home-page .paper h3 { margin:0 0 8px; font-size:16px; }
+        .home-page .paper .paper-authors { margin:0 0 8px; font-size:14px; }
+        .home-page .paper-venue { margin:0 0 10px; font-size:14px; }
+        .home-page .paper-links a { font-size:12px; padding:3px 10px; }
+        .home-page .paper-venue { display:block; line-height:1.65; font-weight:400; letter-spacing:0; }
+        .home-page .paper-venue .badge { font-size:12px; padding:2px 7px; display:inline-block; margin-left:6px; font-style:normal; vertical-align:baseline; white-space:nowrap; }
+        .author-marker { font-size:.75em; line-height:0; vertical-align:super; margin-left:1px; }
+        @media(max-width:900px) {
+            .home-nav { gap:24px; }
+            .home-nav-links { gap:18px; flex-wrap:wrap; }
+            .home-page .profile-block { grid-template-columns:200px minmax(0,1fr); gap:28px; padding:28px; }
+        }
+        @media(max-width:700px) {
+            .home-nav { flex-wrap:wrap; gap:0; padding:12px 15px 0; }
+            .home-nav-links { width:100%; gap:0 16px; }
+            .home-nav-links a { font-size:12px; padding:12px 0; }
+            .home-page .profile-block { grid-template-columns:1fr; gap:30px; padding:25px; }
+            .home-page .paper { grid-template-columns:180px minmax(0,1fr); gap:18px; }
+            .home-page .paper-visual img { height:125px; }
+        }
+        @media(max-width:520px) {
+            .home-page .papers { padding:0 16px; }
+            .home-page .paper { grid-template-columns:1fr; gap:14px; padding:18px 0; }
+            .home-page .paper-visual, .home-page .paper-copy { grid-column:1; }
+            .home-page .paper-visual { justify-content:flex-start; }
+            .home-page .paper-visual img { width:min(240px,100%); height:145px; }
+            .home-page .section-header { flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+        }
+        .home-page .service-list { display:block; }
+        .service-row { display:block; padding:4px 0; border-bottom:0; }
+        .service-row:first-child { padding-top:0; }
+        .service-row:last-child { border-bottom:0; padding-bottom:0; }
+        .home-page .service-row dt { display:inline; color:#285672; font-weight:600; }
+        .home-page .service-row dt::after { content:": "; }
+        .home-page .service-row dd { display:inline; margin:0; }
+        .course-row { display:block; padding:4px 0; border-bottom:0; }
+        .course-row:first-child { padding-top:0; }
+        .course-row:last-child { border:0; padding-bottom:0; }
+        .course-row h3 { display:inline; margin:0; font-size:14px; line-height:1.7; font-weight:600; color:#343e48; }
+        .course-code { color:#285672; margin-right:12px; font-variant-numeric:tabular-nums; }
+        .course-term { margin-left:12px; color:#737c85; font-size:14px; white-space:nowrap; }
+        @media(max-width:600px) {
+            .service-row { grid-template-columns:1fr; gap:2px; padding:5px 0; }
+            .course-row { flex-direction:column; gap:4px; }
+        }
+        .recognition-list { list-style:none; padding:0; margin:0; font-size:14px; line-height:1.7; color:#535e68; }
+        .recognition-list li { display:block; padding:4px 0; }
+        .recognition-list li:first-child { padding-top:0; }
+        .recognition-list li:last-child { padding-bottom:0; }
+        .recognition-year { margin-left:10px; color:#737c85; white-space:nowrap; font-variant-numeric:tabular-nums; }
+        .home-nav-links { column-gap:20px; flex-wrap:wrap; }
+        .talk-list { list-style:none; padding:0; margin:0; }
+        .talk-list li { margin:0 0 10px; }
+        .talk-list li:last-child { margin-bottom:0; }
+        .talk-list h3 { margin:0; color:#535e68; font-size:14px; line-height:1.5; font-weight:500; }
+        .talk-list p { margin:0; color:#737c85; font-size:14px; line-height:1.5; }
+        .talk-date { white-space:nowrap; }
+    </style>
+
     <meta property="og:title" content="Xu Guo | Wallenberg-NTU Presidential Postdoctoral Fellow">
     <meta property="og:description" content="Research Scientist at NTU. Research projects (6+ months) open.">
     <meta property="og:image" content="https://guoxuxu.github.io/image/head.jpg">
@@ -31,133 +195,118 @@
     }
     </script>
 </head>
-<body>
+<body class="home-page">
+
+<header class="home-header">
+    <nav class="home-nav" aria-label="Page sections">
+        <a class="home-brand" href="#about">Xu Guo</a>
+        <div class="home-nav-links">
+            <a href="#about" aria-current="location">Home</a>
+            <a href="#research">Research Interests</a>
+            <a href="#publications">Selected Publications</a>
+            <a href="#teaching">Teaching</a>
+            <a href="#service">Academic Service</a>
+            <a href="#recognition">Recognition</a>
+            <a href="#talks">Invited Talks</a>
+        </div>
+    </nav>
+</header>
+
 
 <div class="container">
 
-    <div class="profile-block">
-
-        <div class="profile-img-wrapper">
-            <img src="./image/head.jpg" class="profile-img" alt="Profile Photo">
-        </div>
-
-        <div class="profile-info">
-            <div class="profile-name">Xu Guo <span style="font-size:20pt;font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'KaiTi_GB2312', 'DFKai-SB', 'Noto Serif SC', serif;">郭旭</span></div>
-
-            <div class="profile-desc">
-                Research Scientist<br>
-                Wallenberg-NTU Presidential Postdoctoral Fellow<br>
-                LILY Research Center, College of Computing and Data Science<br>
-                Nanyang Technological University, Singapore<br>
-                Email: xu.guo@ntu.edu.sg
-
-            </div>
-
-            <div class="profile-buttons">
-                <a class="link-black" target="_blank" href="https://scholar.google.com/citations?hl=en&user=JpRTl9kAAAAJ">Google Scholar</a>
-                <a class="link-black" target="_blank" href="https://www.linkedin.com/in/xu-guo-27ba67175/">LinkedIn</a>
-                <a class="link-black" target="_blank" href="https://github.com/guoxuxu/">GitHub</a>
+    <section class="profile-block" id="about" aria-labelledby="profile-name">
+        <div class="profile-sidebar">
+            <div class="profile-img-wrapper"><img src="./image/head.jpg" class="profile-img" alt="Xu Guo"></div>
+            <h1 class="profile-name" id="profile-name">Xu Guo</h1>
+            <p class="profile-affiliation"><span class="chinese-name" lang="zh">郭旭</span>, PhD<br>Nanyang Technological University<br>Singapore</p>
+            <div class="profile-socials">
+                <a href="https://scholar.google.com/citations?hl=en&amp;user=JpRTl9kAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-7 10v5c3.8 3 10.2 3 14 0v-5l-7 3.8L5 13Z"/></svg></a>
+                <a href="https://www.linkedin.com/in/xu-guo-27ba67175/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.3c0-1.6-.6-2.2-1.5-2.2-1.1 0-1.7.8-1.7 2.2V19h-3V9h2.9v1.4c.6-1 1.6-1.7 3-1.7 2.3 0 3.3 1.5 3.3 4.4V19Z"/></svg></a>
+                <a href="mailto:xu.guo@ntu.edu.sg" aria-label="Email Xu Guo" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
             </div>
         </div>
+        <div class="profile-introduction bio-text">
+            <p>I am a Research Scientist at the <a class="link-black" href="https://www.ntu.edu.sg/lily" target="_blank" rel="noopener">LILY Research Center</a>, Nanyang Technological University (NTU), Singapore. I build AI systems that can learn, reason, and adapt reliably with limited data and computation.</p>
+            <p>My research spans efficient language-model reasoning, learning with limited supervision, and responsible AI across languages and modalities, with applications in human-centered AI and health.</p>
 
-            <!-- ----- Short Bio block ----- -->
+            <p>From 2023 to 2026, I held the <a class="link-black" href="https://www.ntu.edu.sg/research/research-careers/presidential-postdoctoral-fellowship-(ppf)" target="_blank" rel="noopener">Wallenberg–NTU Presidential Postdoctoral Fellowship</a>. At NTU, I worked with Prof. <a class="link-black" href="https://dr.ntu.edu.sg/entities/person/Miao-Chun-Yan" target="_blank" rel="noopener">Chunyan Miao</a> on AI for healthy aging. In 2025, I spent one year at KTH Royal Institute of Technology, Sweden, working with Prof. <a class="link-black" href="https://www.kth.se/profile/skoglund" target="_blank" rel="noopener">Mikael Skoglund</a> on information-theoretic approaches to LLM reasoning.</p>
+            <p>I received my PhD from NTU in June 2023, advised by Prof. <a class="link-black" href="https://federated-learning.org/han.yu/" target="_blank" rel="noopener">Han Yu</a>, focusing on <a class="link-black" href="https://dr.ntu.edu.sg/entities/publication/b37a9aa0-509d-47fd-98bc-3286e9ac7f9a" target="_blank" rel="noopener">data-efficient domain adaptation for pretrained language models</a>.</p>
 
-        <div class="research-identity">
-            I study how AI systems reason, adapt, and interact reliably and efficiently in resource-constrained settings.
+            <p class="interview-note">Read about my research journey across Singapore and Sweden in this <a class="bio-interview" target="_blank" rel="noopener" href="https://wasp-sweden.org/postdoc-xu-guo-on-the-wallenberg-ntu-fellowship/">WASP featured interview ↗</a>.</p>
         </div>
+    </section>
 
-        <div class="profile-bio">
-            <div class="bio-title">Short Bio</div>
-            <div class="bio-text">
-                Dr. Xu Guo is a Research Scientist at the <a class="link-black" target="_blank" href="https://www.ntu.edu.sg/lily">LILY Research Center</a>, 
-                <a class="link-black" target="_blank" href="https://www.ntu.edu.sg/">Nanyang Technological University (NTU), Singapore</a>. 
-                Her research develops resource-efficient and responsible human-AI ecosystems for health and social impact, 
-                integrating generative AI and LLM, efficient and robust finetuning and reasoning, 
-                and affective human-centered AI.
-                <br><br> 
-                From 2023 to 2026, Xu held the prestigious <a class="link-black">Wallenberg-NTU Presidential Postdoctoral Fellowship</a>, working on 
-                AI for healthy aging (with Prof. <a class="link-black" target="_blank" href="https://dr.ntu.edu.sg/entities/person/Miao-Chun-Yan">Chunyan Miao</a>).
-                In 2025, she was a researcher at the <a class="link-black" target="_blank" href="https://www.kth.se/ise/department-of-information-science-and-engineering-1.790272">Department of Information Science and Engineering</a>, 
-                <a class="link-black" target="_blank" href="https://www.kth.se/">KTH Royal Institute of Technology, Sweden</a>, 
-                working on information-theoretic approaches for understanding LLM reasoning (with Prof. <a class="link-black" target="_blank" href="https://www.kth.se/profile/skoglund">Mikael Skoglund</a>).  
-                Xu received her Ph.D. from NTU in June 2023 under the supervision of Prof. <a class="link-black" target="_blank" href="https://federated-learning.org/han.yu/">Han Yu</a>,
-                 focusing on data-efficient algorithms for domain adaptation. 
-            </div>
-        </div>
-    </div>
-    <p class="sr-only">
-            Research internship and research attachment opportunities for students at NTU and CSC students.
-            Topics include LLM reasoning, AI agents, VLM compression, EEG/EMG modeling, and health analytics.
-            Minimum commitment 6 months.
-            </p>
-    
+    <section class="service-block research-section" id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research interests</h2>
+        <p class="research-statement">My research has explored the following areas:</p>
+        <ul class="research-interests">
+            <li><strong>Learning with limited data.</strong> Building on my PhD research in domain adaptation, I study how models can learn effectively across tasks, domains, and languages with limited labeled data. My work spans <a href="#pub-6">synthetic data generation</a>, <a href="#pub-8">data-efficient prompt tuning</a>, and <a href="#pub-9">cross-domain transfer</a>, as well as cross-lingual methods that strengthen representations and improve language understanding in low-resource settings (<a href="https://aclanthology.org/2023.findings-emnlp.335.pdf" target="_blank" rel="noopener">InteMATs</a>, <a href="https://dl.acm.org/doi/pdf/10.1145/3583780.3614896" target="_blank" rel="noopener">GranCATs</a>).</li>
+            <li><strong>Inference with limited computation.</strong> I study how language models can solve complex problems with less computation. My work explores latent reasoning representations (<a href="#pub-4">SoftCoT</a>), pruning redundant reasoning paths (<a href="#pub-3">Slim-SC</a>), and efficient inference architectures (<a href="#pub-5">RevMUX</a>) to reduce the computational cost of model inference.</li>
+            <li><strong>Multimodal agents.</strong> Beyond NLP, I investigate how natural language can serve as an intermediate representation to help models understand data from other modalities. <a href="https://arxiv.org/pdf/2506.13705" target="_blank" rel="noopener">TimeMaster</a> explores language-based reasoning over time-series data. <a href="#pub-2">AnomSeer</a> takes this direction toward agentic reasoning, using tools to improve the reliability and accuracy of time-series anomaly detection.</li>
+            <li><strong>Responsible, human-centered AI.</strong> I study how AI can serve people across languages and everyday settings. My work includes <a href="#pub-1">multilingual safety guardrails</a> and interdisciplinary projects in <a href="https://ijcai.org/proceedings/2019/0943.pdf" target="_blank" rel="noopener">pain-management support</a> and <a href="https://dl.acm.org/doi/pdf/10.1145/3706599.3720091" target="_blank" rel="noopener">digital dementia screening</a>. These experiences motivate my interest in AI that supports healthcare and healthy aging, with people's needs at the center.</li>
+        </ul>
+    </section>
 
+    <section id="publications" aria-label="Selected Publications">
     <div class="section-header">
         <a class="section-title" target="_blank" href="https://scholar.google.com/citations?hl=en&user=JpRTl9kAAAAJ">Selected Publications</a>
-        <a class="section-view-all" target="_blank" href="./publication.html">View full list →</a>
+        <a class="section-view-all" target="_blank" rel="noopener" href="https://scholar.google.com/citations?hl=en&amp;user=JpRTl9kAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">View full list →</a>
     </div>
 
-    <div class="paper-block" id="homePublication"></div>
+    <p class="author-note">* Equal contribution · † Corresponding author</p>
+    <div class="papers" id="homePublication"></div>
+
+    </section>
 
 
-    <div class="service-block">
-        <div class="service-title">🌿 Academic Service</div>
 
-        <!-- Leadership roles -->
-        <div class="service-section">
-            <div class="service-role">Area Chair</div>
-            <div class="service-content">
-            ACL Rolling Review (ACL / EMNLP / NAACL / EACL / COLING), 2025–present
-            </div>
+    <section id="teaching" class="service-block academic-section" aria-labelledby="teaching-heading">
+        <h2 id="teaching-heading">Teaching</h2>
+        <div class="course-list">
+            <div class="course-row"><h3><span class="course-code">CA6125</span> LLM and RAG</h3><span class="course-term">AY2025/26 Semester 3</span></div>
+            <div class="course-row"><h3><span class="course-code">PE6203</span> Generative AI and Agentic AI</h3><span class="course-term">AY2026/27 Semester 1</span></div>
         </div>
+    </section>
 
-        <div class="service-section">
-            <div class="service-role">Session Chair</div>
-            <div class="service-content">
-            IJCAI 2024, CIKM 2023
-            </div>
-        </div>
+    <section id="service" class="service-block academic-section" aria-labelledby="service-heading">
+        <h2 id="service-heading">Academic Service</h2>
+        <dl class="service-list">
+            <div class="service-row"><dt>Area Chair</dt><dd>ACL Rolling Review, 2025–present.</dd></div>
+            <div class="service-row"><dt>Competition Chair</dt><dd><a href="https://tianchi.aliyun.com/competition/entrance/532493">Agentic AI Competition at ICCSE 2026</a></dd></div>
+            <div class="service-row"><dt>Editorial Board Member</dt><dd>Journal of AI for Science Technology, 2026–present.</dd></div>
+            <div class="service-row"><dt>Publication Co-Chair</dt><dd>FL-IJCAI 2021</dd></div>
+            <div class="service-row"><dt>Session Chair</dt><dd>IJCAI 2024 and CIKM 2023.</dd></div>
+            <div class="service-row"><dt>Reviewer</dt><dd>ACL Rolling Review, NeurIPS, COLM, AAAI; Nature Computational Science, Nature Communications, Pattern Recognition, IEEE TNNLS, and IEEE TASLP.</dd></div>
+        </dl>
+    </section>
 
-        <div class="service-section">
-            <div class="service-role">Publication Chair</div>
-            <div class="service-content">
-            Federated Learning Workshop @IJCAI 2021
-            </div>
-        </div>
-
-        <!-- Reviewer -->
-        <div class="service-section">
-            <div class="service-role">Reviewer / PC Member</div>
-            <div class="service-content">
-            ACL Rolling Review (2022-now), NeurIPS 2025, COLM 2025, AAAI 2023-2025,
-            Nature Computational Science 2025, Pattern Recognition 2025,
-            IEEE TNNLS 2023-2025, IEEE TASLP 2023-2024, etc.
-            </div>
-        </div>
-    </div>
-
-    <div class="recruit-section" id="openings">
-        
-        <h3>🌱 Research Attachments 🌱</h3>
-
-            
-        <ul class="project-tags" aria-label="Research topics">
-        <li><span>LLMs for all</span></li>
-        <li><span>Reasoning Efficiency</span></li>
-        <li><span>AI Agents for Health</span></li>
-        <li><span>Data Analysis and Visualization</span></li>
+    <section id="recognition" class="service-block academic-section" aria-labelledby="recognition-heading">
+        <h2 id="recognition-heading">Selected Recognition</h2>
+        <ul class="recognition-list">
+            <li>Wallenberg–NTU Presidential Postdoctoral Fellowship <span class="recognition-year">2023</span></li>
+            <li>NTU Development Grant for Women in STEM <span class="recognition-year">2023</span></li>
+            <li>Selected Invitee &amp; Travel Grant Recipient, TUM Research Opportunities Week <span class="recognition-year">2023</span></li>
+            <li>Best Presentation Award, Pattern Recognition and Machine Intelligence Association (PREMIA) <span class="recognition-year">2021</span></li>
+            <li>Best Application Paper, Federated Learning Workshop at IJCAI <span class="recognition-year">2020</span></li>
         </ul>
+    </section>
 
+    <section id="talks" class="service-block academic-section" aria-labelledby="talks-heading">
+        <h2 id="talks-heading">Invited Talks</h2>
+        <ul class="talk-list">
+            <li><h3>What Can AI Do with Your Data? A Practical Guide.</h3><p>Department of Information Science and Engineering, KTH Royal Institute of Technology, Sweden <span class="talk-date">· 29 Jan 2026</span></p></li>
+            <li><h3>What Can AI Do with Your Data? A Practical Guide.</h3><p>CogT Lab, School of Medicine, Stanford University, United States <span class="talk-date">· 11 Dec 2025</span></p></li>
+            <li><h3>On the Efficiency of Large Language Model Reasoning.</h3><p>Institute of Computing Technology, Chinese Academy of Sciences, Beijing, China <span class="talk-date">· 8 Sep 2025</span></p></li>
+            <li><h3>Towards Sustainable AI: Data, Reasoning, and Personalization.</h3><p>Joint SDU–NTU Centre for Artificial Intelligence Research (C-FAIR), Shandong University, China <span class="talk-date">· 25 Aug 2025</span></p></li>
+            <li><h3>Recent Advancements in Large Language Models: From Data Generation to Efficient Inference.</h3><p>NTU Presidential Postdoctoral Fellowship Seminar <span class="talk-date">· 23 Jan 2025</span></p></li>
+            <li><h3>Towards Data-Efficient Learning with Large-Scale Pretrained Language Models.</h3><p>NLP Department, Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, United Arab Emirates <span class="talk-date">· 12 Dec 2022</span></p></li>
+        </ul>
+    </section>
 
-        <p class="recruit-intro">
-            Students with strong motivation and hands-on coding are welcome. Please send your CV and a brief statement of research interest to 📩 <a class="email-highlight" href="mailto:xu.guo@ntu.edu.sg">xu.guo@ntu.edu.sg</a>. A minimum commitment of <strong>6 months</strong> is expected.
-        </p>
-    </div>
-
-
+<section id="openings" class="openings"><h2>Work with me</h2><p>I welcome motivated students interested in NLP, agentic AI reasoning, responsible AI, and AI agents for health. For research attachments of <strong>six months or longer</strong>, please send your CV and a brief statement explaining which aspects of my research interest you.</p><a href="mailto:xu.guo@ntu.edu.sg">Email Me ↗</a></section>
 
 </div>
-
-<script src="index.js"></script>
+<script src="index.js?v=20261216-research"></script>
 </body>
 </html>
